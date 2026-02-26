@@ -26,6 +26,7 @@ class Alumno(db.Model):
     semestre = db.Column(db.Integer)
 
     def to_dict(self):
+        # Funcionalidad Read terminada
         return{
             'no_control': self.no_control,
             'nombre': self.nombre,
