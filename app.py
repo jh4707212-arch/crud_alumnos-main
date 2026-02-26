@@ -72,6 +72,8 @@ def create_alumno():
 #Eliminar alumno
 @app.route('/alumnos/delete/<string:no_control>')
 def delete_alumno(no_control):
+    # Funcionalidad Update terminada
+    
     alumno = Alumno.query.get(no_control)
     if alumno:
         db.session.delete(alumno)
@@ -81,6 +83,8 @@ def delete_alumno(no_control):
 #Actualizar alumno
 @app.route('/alumnos/update/<string:no_control>', methods=['GET','POST'])
 def update_alumno(no_control):
+    # Funcionalidad Update terminada.
+
     alumno = Alumno.query.get(no_control)
     if request.method == 'POST':
         alumno.nombre = request.form['nombre']
