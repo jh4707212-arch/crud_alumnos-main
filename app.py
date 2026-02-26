@@ -49,6 +49,7 @@ def index():
 #Ruta /alumnos crear un nuevo alumno
 @app.route('/alumnos/new', methods=['GET','POST'])
 def create_alumno():
+    # Funcionalidad Create terminada.
     if request.method == 'POST':
         #Agregar Alumno
         no_control = request.form['no_control']
