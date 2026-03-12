@@ -1,0 +1,31 @@
+version: '3.8'
+services:
+  # El contenedor de la Base de Datos
+  db:
+    image: postgres:15
+    environment:
+      POSTGRES_USER: user
+      POSTGRES_PASSWORD: password
+      POSTGRES_DB: alumnos_db
+    ports:
+      - "5432:5432"
+
+  # Primera instancia de tu app (v1)
+  web_v1:
+    build: .
+    ports:
+      - "5001:5000"
+    environment:
+      DATABASE_URL: postgresql://user:password@db:5432/alumnos_db
+    depends_on:
+      - db
+
+  # Segunda instancia de tu app (v2)
+  web_v2:
+    build: .
+    ports:
+      - "5002:5000"
+    environment:
+      DATABASE_URL: postgresql://user:password@db:5432/alumnos_db
+    depends_on:
+      - db
